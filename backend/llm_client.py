@@ -17,7 +17,8 @@ import config
 TIMEOUT_S = 30.0
 
 # Lê as tags <doc ...> que como_xml() coloca no prompt, para o mock citar uma fonte de verdade.
-_DOC = re.compile(r'<doc id="(?P<doc>[^"]+)" secao="(?P<secao>[^"]+)" score="(?P<score>[\d.]+)"[^>]*>')
+# O score pode ser negativo: com KB_BACKEND=hibrido (Aula 04) ele é o logit do reranker.
+_DOC = re.compile(r'<doc id="(?P<doc>[^"]+)" secao="(?P<secao>[^"]+)" score="(?P<score>-?[\d.]+)"[^>]*>')
 _CERCA_JSON = re.compile(r"\A```(?:json)?\s*(.*?)\s*```\Z", re.IGNORECASE | re.DOTALL)
 
 
