@@ -35,6 +35,8 @@ def test_politica_usa_trechos_acima_do_limiar_e_corrige_score_da_fonte(monkeypat
     ]
     prompt_recebido = {}
 
+    # Fixa o limiar: o KB_LIMIAR do .env muda de escala com o KB_BACKEND (cosseno no v2, logit no v3).
+    monkeypatch.setattr(agent, "LIMIAR", 0.80)
     monkeypatch.setattr(agent.kb_backend, "buscar", lambda *_args, **_kwargs: trechos)
 
     def gerar(prompt):
