@@ -2156,6 +2156,9 @@ enquanto o comentário `TODO` estiver no `juiz_v1.md`, o `juiz.py` lança o erro
 
 **Prazo: até segunda-feira, 21 de dezembro de 2026, às 23h59.**
 
+> **Andamento do grupo:** o que já foi feito (com os commits e os números do Lab 1) e as pendências
+> numeradas, com quem faz cada uma, estão em [`docs/aula04_andamento.md`](docs/aula04_andamento.md).
+
 - [ ] Tag `v3` no commit entregue (`git tag v3` e `git push origin aula04 --tags`)
 - [ ] `results/comparacao_v3.md`, com a busca escolhida e o motivo **em números** (Hit@3, MRR, ms/pergunta)
 - [ ] `KB_LIMIAR` na escala do reranker, justificado com a saída do `calibrar.py --score rerank`
