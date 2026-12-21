@@ -1,6 +1,14 @@
 # Placar do agente: v2 × v3
 
-Grupo: Grupo 05 · 5AIER · Heitor Vrunski Moreira, Kelvin Wiliian Benites Umbelino, Lucas Lahm, Otavio Correa Ferreira
+Grupo: Grupo 05 · Turma 5AIER (`QUANTUM_LAB_GROUP=grupo-05`)
+
+| Integrante | RM |
+|---|---|
+| Heitor Vrunski Moreira | RM377654 |
+| Kelvin Wiliian Benites Umbelino | RM378330 |
+| Lucas Lahm | RM377522 |
+| Otavio Correa Ferreira | RM378442 |
+
 Gerado em: 2026-12-21
 
 As duas versões medidas no **mesmo** `golden_v3.json`, com o mesmo LLM e a mesma temperatura.

@@ -11,7 +11,10 @@ MBA em AI Agents, Knowledge Management and Prompt Engineering · FIAP
 | **Pull request** | [ivanlinscosta/fiap-prompt-engineering-lab#6](https://github.com/ivanlinscosta/fiap-prompt-engineering-lab/pull/6) |
 | **Repositório do grupo** | [heitorvrunski/grupo05-5AIER](https://github.com/heitorvrunski/grupo05-5AIER) (branch `main`) |
 | **Entrega v2 (Aula 03)** | tag `v2` · decisão, resultados e passo a passo para reindexar na [seção 22](#22-entrega-do-agente-v2) |
-| **Entrega v3 (Aula 04)** | tag `v3` em [LTLahm/grupo05-5AIER-aula04](https://github.com/LTLahm/grupo05-5AIER-aula04/tree/v3) (branch `aula04`) · resultados, regressão v2 × v3 e limitações na [seção 28](#28-entrega-do-agente-v3) · placar em [`backend/results/placar_v3.md`](backend/results/placar_v3.md) |
+| **Entrega v2 (Aula 03) · pull request** | [ivanlinscosta/fiap-prompt-engineering-lab#18](https://github.com/ivanlinscosta/fiap-prompt-engineering-lab/pull/18) (branch `grupo05-aula03`) |
+| **Entrega v3 (Aula 04)** | tag `v3` · resultados, regressão v2 × v3 e limitações na [seção 28](#28-entrega-do-agente-v3) · placar em [`backend/results/placar_v3.md`](backend/results/placar_v3.md) |
+| **Entrega v3 (Aula 04) · pull request** | [ivanlinscosta/fiap-prompt-engineering-lab#32](https://github.com/ivanlinscosta/fiap-prompt-engineering-lab/pull/32) (branch `grupo05-aula04`, no fork [LTLahm/fiap-prompt-engineering-lab](https://github.com/LTLahm/fiap-prompt-engineering-lab/tree/grupo05-aula04)) |
+| **Entrega v3 (Aula 04) · repositório** | [LTLahm/grupo05-5AIER-aula04](https://github.com/LTLahm/grupo05-5AIER-aula04/tree/v3) (branch `aula04`, tag `v3`) |
 
 | Integrante | RM |
 |---|---|
@@ -2169,6 +2172,15 @@ enquanto o comentário `TODO` estiver no `juiz_v1.md`, o `juiz.py` lança o erro
 - [x] `regressao.py` completo e a saída da comparação v2 × v3 (com o código de saída)
 - [x] `results/placar_v3.md` preenchido, com a decisão do grupo
 - [x] Três limitações do v3, cada uma com a camada que falhou: busca, reranker, prompt ou avaliação
+
+Grupo 05 · Turma 5AIER (`QUANTUM_LAB_GROUP=grupo-05`) · pull request da entrega: [ivanlinscosta/fiap-prompt-engineering-lab#32](https://github.com/ivanlinscosta/fiap-prompt-engineering-lab/pull/32)
+
+| Integrante | RM |
+|---|---|
+| Heitor Vrunski Moreira | RM377654 |
+| Kelvin Wiliian Benites Umbelino | RM378330 |
+| Lucas Lahm | RM377522 |
+| Otavio Correa Ferreira | RM378442 |
 
 ### Resultados do v3
 

@@ -1,5 +1,8 @@
 # Aula 04 · Andamento do agente v3
 
+Grupo 05 · Turma 5AIER: Heitor Vrunski Moreira (RM377654), Kelvin Wiliian Benites Umbelino (RM378330),
+Lucas Lahm (RM377522) e Otavio Correa Ferreira (RM378442).
+
 Estado em 21/12/2026 (Lab 1 em 16/12, Lab 2 em 21/12), no commit indicado em cada item. Prazo da entrega: **segunda-feira, 21/12/2026,
 às 23h59** (seção 28 do README). Quem pegar uma pendência: marque o nome na coluna "Quem" e, ao
 terminar, mude o item para a tabela de feitos com o commit.
@@ -82,7 +85,8 @@ Candidatas a limitação do v3 (seção 28), as duas na camada **reranker**:
 Nenhuma no código nem nos documentos. Os gabaritos de q14, q15 e q17 a q21 foram conferidos na política por
 Lucas Lahm, e a decisão do placar (o v3 substitui o v2) foi confirmada. A tag `v3` marca o commit da entrega.
 
-Falta só enviar o link do repositório, na tag `v3`, ao professor.
+A entrega foi feita pelo pull request [ivanlinscosta/fiap-prompt-engineering-lab#32](https://github.com/ivanlinscosta/fiap-prompt-engineering-lab/pull/32)
+(branch `grupo05-aula04` → `aula04`), como nas Aulas 02 (#6) e 03 (#18).
 
 ---
 
