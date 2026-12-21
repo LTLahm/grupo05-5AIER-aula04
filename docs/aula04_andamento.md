@@ -1,6 +1,6 @@
 # Aula 04 · Andamento do agente v3
 
-Estado em 16/12/2026, no commit indicado em cada item. Prazo da entrega: **segunda-feira, 21/12/2026,
+Estado em 21/12/2026 (Lab 1 em 16/12, Lab 2 em 21/12), no commit indicado em cada item. Prazo da entrega: **segunda-feira, 21/12/2026,
 às 23h59** (seção 28 do README). Quem pegar uma pendência: marque o nome na coluna "Quem" e, ao
 terminar, mude o item para a tabela de feitos com o commit.
 
@@ -13,11 +13,11 @@ verde quando o código passa nas checagens.
 | Lab 1 · Parte 2 · RRF | ✅ feito |
 | Lab 1 · Parte 3 · Reranker | ✅ feito |
 | Lab 1 · Parte 4 · Comparação e limiar | ✅ feito |
-| Lab 2 · Parte 1 · Golden | ⏳ pendente |
-| Lab 2 · Parte 2 · Juiz | ⏳ pendente |
-| Lab 2 · Parte 3 · Regressão | ⏳ pendente |
-| Lab 2 · Parte 4 · Placar | ⏳ pendente |
-| Entrega (seção 28 e tag `v3`) | ⏳ pendente |
+| Lab 2 · Parte 1 · Golden | ✅ feito |
+| Lab 2 · Parte 2 · Juiz | ✅ feito (concordância 0.90 e 1.00) |
+| Lab 2 · Parte 3 · Regressão | ✅ feito |
+| Lab 2 · Parte 4 · Placar | ✅ feito |
+| Entrega (seção 28 e tag `v3`) | ✅ feito |
 
 ---
 
@@ -64,26 +64,29 @@ Candidatas a limitação do v3 (seção 28), as duas na camada **reranker**:
 
 ---
 
-## 2. Pendências
+## 2. Lab 2, feito em 21/12
 
-| # | O que fazer | Onde | Depende de | Quem |
-|---|---|---|---|---|
-| P1 | Configurar o `.env`, que não vai para o GitHub (veja a seção 3) | `backend/.env` | — | cada um |
-| P2 | Indexar o Qdrant local, que também não vai para o GitHub (seção 3) | `backend/qdrant_data/` | P1 | cada um |
-| P3 | **Golden:** copiar q14 e q15 do `perguntas_teste_v2.json` do grupo; escrever q17 a q21 (gíria, termo exato, conversa em volta, sem resposta parecida com uma que tem, escolha livre). Cada uma com `revisado_por` e sem `_todo`. Teste: `python -c "import metricas; print(len(metricas.carregar_golden()))"` | `backend/golden_v3.json` | — | |
-| P4 | **Juiz, rubrica:** fidelidade e relevância, de 0 a 2, no formato da seção `# FORMATO`. Apagar o comentário `TODO`. Dobrar as chaves `{ }` literais. | `backend/prompts/juiz_v1.md` | — | |
-| P5 | **Juiz, código:** `julgar()` e `concordancia()`. Testes: `python juiz.py teste`, depois `python juiz.py calibrar --amostra 10`. A meta de concordância é **0,80 ou mais** e fica em `results/juiz_calibracao.json`. | `backend/juiz.py` | P1 (LLM real), P4 | |
-| P6 | **Regressão:** `comparar_versoes()`, com deltas, tolerâncias, fato proibido e perguntas que pioraram. Teste: `python regressao.py teste` | `backend/regressao.py` | — | |
-| P7 | **Linha de base do v2 no golden:** no `.env`, `KB_BACKEND=qdrant` e `KB_LIMIAR=0.860`; reiniciar o uvicorn; rodar `python rodar_teste.py --versao v2 --perguntas golden`, depois `avaliar_respostas.py --salvar` e `juiz.py avaliar` | `results/metricas_v2.json` | P3, P5 | |
-| P8 | **Medição do v3:** voltar o `.env` para `KB_BACKEND=hibrido` e `KB_LIMIAR=-0.783`; reiniciar; rodar `python rodar_teste.py --versao v3`, depois `avaliar_respostas.py --salvar` e `juiz.py avaliar` | `results/metricas_v3.json` | P7 | |
-| P9 | **Regressão v2 × v3:** `python regressao.py --baseline results/metricas_v2.json --nova results/metricas_v3.json`. Guardar a saída **e o código de saída** (1 = bloqueia). | — | P6, P8 | |
-| P10 | **Placar:** números das duas versões, juiz, saída da regressão e a decisão do grupo marcada com `[x]` | `backend/results/placar_v3.md` | P9 | |
-| P11 | **README, seção 28:** busca escolhida e motivo em números; `KB_CANDIDATOS`, `KB_TOP_K` e `KB_LIMIAR` com a justificativa; saída do `calibrar.py --score rerank`; concordância do juiz; saída da regressão; três limitações, cada uma com a camada que falhou. Use os números da seção 1 deste arquivo. | `README.md` | P9 | |
-| P12 | **Tag `v3`** no commit final e push: `git tag v3` e `git push origin aula04 --tags` | — | todo o resto | |
+| # | O que | Onde |
+|---|---|---|
+| 9 | **Golden** com as 21 perguntas: q14 e q15 copiadas da Aula 03; q17 (gíria), q18 (nome exato do plano), q19 (conversa), q20 (sem resposta: preço do Quantum Care Total) e q21 (a pergunta do chiado, que o v1 errou). | `backend/golden_v3.json` |
+| 10 | **Rubrica do juiz**: fidelidade e relevância de 0 a 2, e a regra para a resposta que encaminha ao atendente. | `backend/prompts/juiz_v1.md` |
+| 11 | **Juiz**: `julgar()` e `concordancia()`. O `llm_client.gerar()` ganhou o parâmetro `temperatura`, e o juiz roda em 0.0. | `backend/juiz.py`, `backend/llm_client.py` |
+| 12 | **Regressão**: `comparar_versoes()`. | `backend/regressao.py` |
+| 13 | **Medição do v2 e do v3 no golden**, com o LLM `fiap-standard` (o `fiap-fast` respondia 404 no gateway em 21/12). | `backend/results/teste_v2_golden.jsonl`, `teste_v3.jsonl`, `metricas_v2.json`, `metricas_v3.json`, `juiz_teste_*.json` |
+| 14 | **Regressão v2 × v3: LIBERADO**, código de saída 0. Correção 0.762 → 0.810, fidelidade 0.881 → 0.976, nenhuma pergunta piorou, nenhum fato proibido. | `backend/results/placar_v3.md` |
+| 15 | **Calibração do juiz**: concordância exata de 0.90 (fidelidade) e 1.00 (relevância), n = 10. A rubrica não precisou mudar. | `backend/results/juiz_calibracao.json` |
+| 16 | **Placar, decisão da busca e seção 28 do README** (resultados e três limitações). | `backend/results/placar_v3.md`, `backend/results/comparacao_v3.md`, `README.md` |
+
+## 3. Pendências
+
+Nenhuma no código nem nos documentos. Os gabaritos de q14, q15 e q17 a q21 foram conferidos na política por
+Lucas Lahm, e a decisão do placar (o v3 substitui o v2) foi confirmada. A tag `v3` marca o commit da entrega.
+
+Falta só enviar o link do repositório, na tag `v3`, ao professor.
 
 ---
 
-## 3. Como preparar o ambiente
+## 4. Como preparar o ambiente
 
 ```bash
 git clone https://github.com/LahmLT/knowledge-management-prompt-engineering-aula-04.git
@@ -98,7 +101,7 @@ No `.env` do v3:
 
 ```
 LLM_PROVIDER=openai
-LLM_MODEL=fiap-fast
+LLM_MODEL=fiap-standard
 LLM_BASE_URL=https://fiap-ai-gateway-production.up.railway.app/v1
 LLM_API_KEY=<a sua chave, sem aspas>
 KB_BACKEND=hibrido

@@ -15,6 +15,7 @@ import re
 import config
 
 TIMEOUT_S = 30.0
+TEMPERATURA = 0.1  # o agente; o juiz da Aula 04 passa a dele (0.0) em gerar(prompt, temperatura=...)
 
 # Lê as tags <doc ...> que como_xml() coloca no prompt, para o mock citar uma fonte de verdade.
 # Aceita atributos entre secao e score (o como_xml() do v2 acrescenta versao e status).
@@ -43,7 +44,7 @@ def _gerar_mock(prompt: str) -> str:
     return json.dumps(resposta, ensure_ascii=False)
 
 
-def _gerar_openai(prompt: str) -> str:
+def _gerar_openai(prompt: str, temperatura: float = TEMPERATURA) -> str:
     from openai import OpenAI
 
     if not config.LLM_API_KEY:
@@ -60,7 +61,7 @@ def _gerar_openai(prompt: str) -> str:
         resposta = client.chat.completions.create(
             model=config.LLM_MODEL,
             messages=[{"role": "user", "content": prompt}],
-            temperature=0.1,
+            temperature=temperatura,
             response_format={"type": "json_object"},
         )
 
@@ -91,6 +92,11 @@ _PROVEDORES = {
 }
 
 
-def gerar(prompt: str) -> str:
-    """Envia o prompt ao provedor configurado e devolve o texto da resposta."""
+def gerar(prompt: str, temperatura: float | None = None) -> str:
+    """Envia o prompt ao provedor configurado e devolve o texto da resposta.
+
+    temperatura só vale para o provedor OpenAI; sem ela, o agente usa TEMPERATURA.
+    """
+    if temperatura is not None and config.LLM_PROVIDER == "openai":
+        return _gerar_openai(prompt, temperatura)
     return _PROVEDORES[config.LLM_PROVIDER](prompt)

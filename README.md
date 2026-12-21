@@ -2159,32 +2159,151 @@ enquanto o comentário `TODO` estiver no `juiz_v1.md`, o `juiz.py` lança o erro
 > **Andamento do grupo:** o que já foi feito (com os commits e os números do Lab 1) e as pendências
 > numeradas, com quem faz cada uma, estão em [`docs/aula04_andamento.md`](docs/aula04_andamento.md).
 
-- [ ] Tag `v3` no commit entregue (`git tag v3` e `git push origin aula04 --tags`)
-- [ ] `results/comparacao_v3.md`, com a busca escolhida e o motivo **em números** (Hit@3, MRR, ms/pergunta)
-- [ ] `KB_LIMIAR` na escala do reranker, justificado com a saída do `calibrar.py --score rerank`
-- [ ] `golden_v3.json` completo: q14 a q21 preenchidas, sem `_todo`, com `revisado_por`
-- [ ] Juiz calibrado: `prompts/juiz_v1.md` e `results/juiz_calibracao.json` com a concordância (meta: 0,80 ou mais)
-- [ ] `regressao.py` completo e a saída da comparação v2 × v3 (com o código de saída)
-- [ ] `results/placar_v3.md` preenchido, com a decisão do grupo
-- [ ] Três limitações do v3, cada uma com a camada que falhou: busca, reranker, prompt ou avaliação
+- [x] Tag `v3` no commit entregue (`git tag v3` e `git push origin aula04 --tags`)
+- [x] `results/comparacao_v3.md`, com a busca escolhida e o motivo **em números** (Hit@3, MRR, ms/pergunta)
+- [x] `KB_LIMIAR` na escala do reranker, justificado com a saída do `calibrar.py --score rerank`
+- [x] `golden_v3.json` completo: q14 a q21 preenchidas, sem `_todo`, com `revisado_por`
+- [x] Juiz calibrado: `prompts/juiz_v1.md` e `results/juiz_calibracao.json` com a concordância (meta: 0,80 ou mais)
+- [x] `regressao.py` completo e a saída da comparação v2 × v3 (com o código de saída)
+- [x] `results/placar_v3.md` preenchido, com a decisão do grupo
+- [x] Três limitações do v3, cada uma com a camada que falhou: busca, reranker, prompt ou avaliação
 
 ### Resultados do v3
 
-- Busca escolhida (`hibrido` ou `hibrido_rerank`) e por quê:
-- `KB_CANDIDATOS`, `KB_TOP_K` e `KB_LIMIAR` escolhidos e por quê:
-- Concordância do juiz e o que mudou na rubrica para chegar nela:
-- Saída do `regressao.py` (liberado ou bloqueado) e o que o grupo fez com ela:
+Medição de 21/12/2026, com o LLM `fiap-standard` nas duas versões e no juiz (o `fiap-fast` respondia 404 no
+gateway da FIAP nesse dia). Detalhe em [`backend/results/placar_v3.md`](backend/results/placar_v3.md).
+
+- **Busca escolhida (`hibrido` ou `hibrido_rerank`) e por quê:** `hibrido_rerank` (`KB_BACKEND=hibrido`).
+  Contra o v2, Hit@3 0.86 → 0.93 e MRR 0.847 → 0.891, com os mesmos 315 tokens por pergunta. Contra a
+  híbrida sem reranker, ele perde em Hit@3 (1.00 → 0.93) e custa 73 vezes o tempo (35.7 → 2611.4 ms por
+  pergunta); o ganho de ordem é pequeno (MRR +0.012). Ficamos com o reranker porque o logit dele separa
+  "tem resposta" de "não tem" melhor que o cosseno: a abstenção certa foi de 4 de 5 no v2 para 5 de 5 no
+  v3. A justificativa completa está em
+  [`backend/results/comparacao_v3.md`](backend/results/comparacao_v3.md).
+- **`KB_CANDIDATOS`, `KB_TOP_K` e `KB_LIMIAR` escolhidos e por quê:**
+  - `KB_CANDIDATOS=20`: é o padrão do lab e o que foi medido na comparação. Nas 29 perguntas com resposta,
+    a híbrida põe a evidência entre os 3 primeiros em todas; 20 candidatos já sobram para o reranker.
+  - `KB_TOP_K=3`: na calibração, Hit@3 = Hit@5 = 23/23. Um k maior só acrescentaria tokens.
+  - `KB_LIMIAR=-0.783`: o limiar sugerido pelo `calibrar.py --score rerank`. Nenhuma das 23 perguntas com
+    resposta fica abaixo e 1 das 4 sem resposta fica acima (q15, com 4.47). Com o limiar do v2 (0.860, escala
+    do cosseno), 4 perguntas com resposta iriam para o atendente.
+- **Concordância do juiz e o que mudou na rubrica para chegar nela:** concordância exata de **0.90** em
+  fidelidade e **1.00** em relevância (n = 10, temperatura 0.0; até 1 ponto, 1.00 nos dois). A rubrica não
+  mudou: a primeira calibração já passou da meta de 0,80. A única divergência é a fidelidade de q05: a resposta diz "15 dias corridos a partir da entrega"; o trecho (`quantum_returns.md` 6.1) traz os 15 dias corridos, mas não "a partir da entrega". O grupo deu 2 e o juiz deu 1, por tratar o complemento como detalhe sem apoio literal.
+  Detalhe em `backend/results/juiz_calibracao.json`.
+- **Saída do `regressao.py` (liberado ou bloqueado) e o que o grupo fez com ela:** liberado, com código de
+  saída 0. O grupo decidiu que o v3 substitui o v2.
+
+```
+Base: metricas_v2.json (v2) · nova: metricas_v3.json (v3)
+
+  correcao    0.762 -> 0.810  (+0.048, tolerância -0.02)
+  fidelidade  0.881 -> 0.976  (+0.095, tolerância -0.05)
+
+Perguntas que pioraram: nenhuma
+Fatos proibidos na nova: nenhum
+
+LIBERADO: a versão nova não piorou além das tolerâncias.
+codigo de saida: 0
+```
 
 Saída do `calibrar.py --score rerank`:
 
 ```
-(cole aqui)
+Coleção quantum_kb · status = vigente · KB_TOP_K=3 · KB_LIMIAR=-0.78
+Score: reranker sobre 20 candidatos da busca híbrida. É um LOGIT: não vai de 0 a 1 e pode ser negativo.
+
+q01     6.25  versao            evidência na posição 1     top-1: quantum_returns.md · 3.1
+q02     1.86  versao            evidência na posição 1     top-1: quantum_returns.md · 3.3
+q03    10.36  excecao           evidência na posição 1     top-1: quantum_faq.md · 1.3
+q04     8.05  excecao           evidência na posição 1     top-1: quantum_warranty.md · 1.2
+q05     5.35  tabela            evidência na posição 1     top-1: quantum_returns.md · 6.1
+q06     3.24  prazos_parecidos  evidência na posição 1     top-1: quantum_damage.md · 2.1
+q07    -0.03  regra_curta       evidência na posição 1     top-1: quantum_faq.md · 1.7
+q08    -3.45  sem_resposta      sem resposta na base       top-1: quantum_security.md · 1.1
+q09    -1.20  sem_resposta      sem resposta na base       top-1: quantum_returns.md · 3.1
+q10    -2.69  sem_resposta      sem resposta na base       top-1: quantum_warranty.md · 3.1
+q11     3.88  tabela            evidência na posição 1     top-1: quantum_care.md · 2.1
+q12     0.86  excecao           evidência na posição 1     top-1: quantum_care.md · 3.1
+q13    10.53  prazos_parecidos  evidência na posição 1     top-1: quantum_care.md · 3.1
+q14     1.63  tabela            evidência na posição 2     top-1: quantum_care.md · 3.1
+q15     4.47  sem_resposta      sem resposta na base       top-1: quantum_care.md · 3.1
+q16     0.55  excecao           evidência na posição 1     top-1: quantum_care.md · 3.1
+q17    -0.37  versao            evidência na posição 1     top-1: quantum_returns.md · 3.3
+g01     2.60  do_grupo          evidência na posição 1     top-1: quantum_returns.md · 3.1
+g02     5.05  do_grupo          evidência na posição 1     top-1: quantum_returns.md · 2.1
+g03     2.67  do_grupo          evidência na posição 2     top-1: quantum_returns.md · 3.1
+g04     7.50  do_grupo          evidência na posição 1     top-1: quantum_shipping.md · 1.1
+g05     0.43  do_grupo          evidência na posição 1     top-1: quantum_shipping.md · 2.2
+g06     5.99  do_grupo          evidência na posição 1     top-1: quantum_damage.md · 2.1
+g07     9.10  do_grupo          evidência na posição 1     top-1: quantum_damage.md · 3.1
+g08     7.00  do_grupo          evidência na posição 1     top-1: quantum_warranty.md · 2.1
+g09     7.73  do_grupo          evidência na posição 1     top-1: quantum_faq.md · 1.2
+g10     9.85  do_grupo          evidência na posição 1     top-1: quantum_security.md · 1.1
+
+Score do melhor trecho (top-1) por grupo:   # com resposta   o sem resposta
+   -3.50 |            | o         
+   -3.00 |            | o         
+   -2.50 |            |           
+   -2.00 |            |           
+   -1.50 |            | o         
+   -1.00 |            |           
+   -0.50 | ##         |           
+    0.00 | #          |           
+    0.50 | ##         |           
+    1.00 |            |           
+    1.50 | ##         |           
+    2.00 |            |           
+    2.50 | ##         |           
+    3.00 | #          |           
+    3.50 | #          |           
+    4.00 |            | o         
+    4.50 |            |           
+    5.00 | ##         |           
+    5.50 | #          |           
+    6.00 | #          |           
+    6.50 | #          |           
+    7.00 | #          |           
+    7.50 | #          |           
+    8.00 | #          |           
+    8.50 |            |           
+    9.00 | #          |           
+    9.50 | #          |           
+   10.00 | #          |           
+   10.50 | #          |           
+
+Hit@k (evidência no top-k, 23 perguntas com resposta):
+  Hit@1: 21/23 = 0.91
+  Hit@3: 23/23 = 1.00
+  Hit@5: 23/23 = 1.00
+
+Faixas: com resposta -0.370 a 10.528 · sem resposta -3.448 a 4.465
+
+Limiar sugerido: -0.783
+  0 de 23 perguntas com resposta ficam abaixo (viram needs_human sem precisar)
+  1 de 4 perguntas sem resposta ficam acima (vão ao LLM com trecho irrelevante)
+Seu limiar atual (-0.78, o da Aula 02 se o .env não mudou): 0 com resposta abaixo, 1 sem resposta acima
+  (o KB_LIMIAR atual foi escolhido na escala do cosseno; na escala do reranker ele não vale.
+   Com KB_BACKEND=hibrido, ponha no .env um KB_LIMIAR escolhido aqui, que pode ser negativo.)
+
+Outros cortes:   limiar   com resposta abaixo   sem resposta acima
+                 -1.28     0                     2
+                 -0.78     0                     1
+                 -0.28     1                     1
+                 -0.03     1                     1
+
+Top-k: o Hit@k para de subir em k=3. Um k maior só acrescenta tokens ao prompt; um k menor que 3 arrisca perder a evidência em perguntas que dependem de duas seções.
+
+O limiar sozinho não separa os grupos: a regra 6 do prompt (sem evidência: needs_human) é que segura o resto.
 ```
 
 ### Limitações do v3
 
 | # | Limitação observada | Camada que falhou (busca, reranker, prompt ou avaliação) |
 |---|---|---|
-| 1 |  |  |
-| 2 |  |  |
-| 3 |  |  |
+| 1 | **Pergunta coloquial com o trecho certo em 1º lugar, cortada pelo limiar.** Em q17 ("o rastreio ta parado faz 2 semana, sumiu meu pacote??") e q21 ("O ORD-2026-10005 chegou com chiado. Posso trocar?"), o reranker põe a evidência em 1º (`quantum_damage.md` 3.1 e `quantum_warranty.md` 2.1), mas com logit -2.06 e -2.76, abaixo do limiar -0.783. O agente responde "não encontrei". O limiar foi calibrado com perguntas bem escritas, em que o menor score com resposta é -0.37. A q21 é a mesma pergunta que o v1 errou na Aula 02, pelo mesmo motivo. Baixar o limiar para -2.8 resgataria as duas, mas deixaria passar q09 (-1.20) e q10 (-2.69), que não têm resposta. | Reranker (escala do score e limiar) |
+| 2 | **Pergunta com conversa em volta: o reranker piora a posição da evidência.** Em q19 (cumprimento, história e a dúvida sobre tentativas de entrega), a híbrida põe `quantum_shipping.md` 3.1 em 4º lugar e o reranker derruba para 9º, com -8.63; o 1º lugar fica com `quantum_faq.md` 1.6, com -7.87. Nenhum trecho passa do limiar. O mesmo acontece com r01 ("o pedido tá pending faz tempo") na comparação: do 2º para o 13º lugar. O cross-encoder lê a pergunta inteira, e a parte que não é a dúvida pesa no score. | Reranker |
+| 3 | **A avaliação erra nos dois sentidos.** (a) A regra marca q16 como errada nas duas versões porque a resposta diz 'selo de "Certificado"' e o gabarito procura o texto literal "selo Certificado"; a resposta está certa e o juiz deu 2 e 2. (b) O juiz só recebe os trechos das fontes que o agente citou. Quando o agente diz "não encontrei" (q17, q19 e q21), o juiz não vê trecho nenhum e dá fidelidade 2 e relevância 2, embora a base tenha a resposta. A fidelidade média de 0.976 não enxerga esses três erros; quem os pega é a correção por regras (17 de 21). (c) A calibração do juiz usou só 10 respostas, 9 delas com nota 2 nos dois critérios: ela mede pouco o comportamento do juiz em respostas ruins. | Avaliação |
+
+Fora das três: o v3 custa 60% a mais de latência no p95 (3228 → 5153 ms), e q15 (telefone da assistência,
+sem resposta na base) passa do limiar com 4.47 e só é segurada pela regra de `needs_human` do prompt.
