@@ -89,8 +89,8 @@ Falta só enviar o link do repositório, na tag `v3`, ao professor.
 ## 4. Como preparar o ambiente
 
 ```bash
-git clone https://github.com/LahmLT/knowledge-management-prompt-engineering-aula-04.git
-cd knowledge-management-prompt-engineering-aula-04/backend
+git clone -b aula04 https://github.com/LTLahm/grupo05-5AIER-aula04.git
+cd grupo05-5AIER-aula04/backend
 python -m venv .venv
 .venv\Scripts\activate             # Linux/Mac: source .venv/bin/activate
 pip install -r requirements-lab4.txt

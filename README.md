@@ -11,6 +11,7 @@ MBA em AI Agents, Knowledge Management and Prompt Engineering · FIAP
 | **Pull request** | [ivanlinscosta/fiap-prompt-engineering-lab#6](https://github.com/ivanlinscosta/fiap-prompt-engineering-lab/pull/6) |
 | **Repositório do grupo** | [heitorvrunski/grupo05-5AIER](https://github.com/heitorvrunski/grupo05-5AIER) (branch `main`) |
 | **Entrega v2 (Aula 03)** | tag `v2` · decisão, resultados e passo a passo para reindexar na [seção 22](#22-entrega-do-agente-v2) |
+| **Entrega v3 (Aula 04)** | tag `v3` em [LTLahm/grupo05-5AIER-aula04](https://github.com/LTLahm/grupo05-5AIER-aula04/tree/v3) (branch `aula04`) · resultados, regressão v2 × v3 e limitações na [seção 28](#28-entrega-do-agente-v3) · placar em [`backend/results/placar_v3.md`](backend/results/placar_v3.md) |
 
 | Integrante | RM |
 |---|---|
@@ -21,7 +22,8 @@ MBA em AI Agents, Knowledge Management and Prompt Engineering · FIAP
 
 Resultados: Hit@3 na [seção 8.5](#85-avaliar-e-escolher-o-limiar), teste das seis perguntas e três
 limitações na [seção 16](#16-entrega-do-agente-v1); agente v2 (Qdrant, filtro de vigência,
-chunking structural) na [seção 22](#22-entrega-do-agente-v2).
+chunking structural) na [seção 22](#22-entrega-do-agente-v2); agente v3 (busca híbrida, reranker, juiz e
+regressão) na [seção 28](#28-entrega-do-agente-v3).
 
 ---
 
